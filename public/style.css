@@ -1,0 +1,222 @@
+body {
+  text-align: center;
+  font-family: 'Orbitron', Arial, sans-serif;
+  background: radial-gradient(circle at top, #0a0a1f, #000);
+  color: #00ffff;
+  overflow-x: hidden;
+}
+
+/* Neon / cyberpunk enhancements */
+:root{
+  --neon-cyan: #00f5ff;
+  --neon-pink: #ff3bd4;
+  --neon-violet: #7a2eff;
+  --bg-1: #05020a;
+}
+
+h1 {
+  font-size: 45px;
+  margin-top: 20px;
+  text-shadow: 0 0 15px #00ffff;
+  letter-spacing: 2px;
+}
+
+#board {
+  display: grid;
+  grid-template-columns: repeat(3, 130px);
+  gap: 15px;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+#scorePanel { display:flex; gap:20px; justify-content:center; margin-top:12px; }
+#scorePanel div { background: rgba(255,255,255,0.02); padding:8px 12px; border-radius:8px; border:1px solid rgba(0,255,255,0.08); }
+#historyPanel { margin-top:12px; color:#bff; }
+#historyList { list-style:none; padding:0; max-width:420px; margin:0 auto; }
+#historyList li { padding:6px 8px; border-bottom:1px solid rgba(0,255,255,0.03); font-size:14px; }
+#soundToggle { margin-left:6px; }
+
+.cell {
+  width: 130px;
+  height: 130px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  font-size: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 20px;
+  border: 2px solid rgba(0,245,255,0.14);
+  transition: all 0.3s ease;
+}
+
+.cell:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 20px #00ffff;
+}
+
+.cell.X {
+  color: var(--neon-cyan);
+  animation: pop 0.3s ease;
+  text-shadow: 0 0 18px var(--neon-cyan);
+}
+
+.cell.O {
+  color: var(--neon-pink);
+  animation: pop 0.3s ease;
+  text-shadow: 0 0 18px var(--neon-pink);
+}
+
+.winner {
+  background: linear-gradient(90deg, rgba(255,255,255,0.9), rgba(255,255,255,0.7)) !important;
+  color: black !important;
+  animation: winnerGlow 0.8s ease-in-out 3;
+}
+
+@keyframes pop {
+  0% { transform: scale(0.4); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes glow {
+  from { box-shadow: 0 0 15px #00ffff; }
+  to { box-shadow: 0 0 35px #00ffff; }
+}
+
+@keyframes winnerGlow {
+  0% { transform: scale(1); box-shadow: 0 0 10px rgba(0,245,255,0.12); }
+  50% { transform: scale(1.04) rotate(-0.8deg); box-shadow: 0 0 40px rgba(255,59,212,0.18); }
+  100% { transform: scale(1); box-shadow: 0 0 10px rgba(122,46,255,0.12); }
+}
+
+/* explode particles on win (simple CSS for quick effect) */
+@keyframes explode {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(1.6) translateY(-12px); opacity: 0; }
+}
+
+.cell.shake {
+  animation: shake 0.6s ease-in-out;
+}
+@keyframes shake {
+  0%{ transform: translateY(0) }
+  25%{ transform: translateY(-6px) }
+  50%{ transform: translateY(0) }
+  75%{ transform: translateY(6px) }
+  100%{ transform: translateY(0) }
+}
+
+/* HUD and controls */
+#hud{ display:flex; align-items:center; justify-content:center; gap:18px; flex-wrap:wrap; }
+.controls{ display:flex; gap:10px; align-items:center }
+.turn-indicator{ padding:8px 12px; border-radius:10px; background:rgba(0,0,0,0.35); border:1px solid rgba(255,255,255,0.03); color:#bff; box-shadow:0 0 10px rgba(0,245,255,0.03); }
+.bot-thinking{ display:flex; align-items:center; gap:10px; }
+.think-bar{ width:120px; height:10px; background:rgba(255,255,255,0.04); border-radius:8px; overflow:hidden; border:1px solid rgba(0,0,0,0.2); }
+.think-fill{ height:100%; width:0%; background: linear-gradient(90deg, var(--neon-violet), var(--neon-pink)); transition: width 0.15s linear; }
+.think-text{ font-size:12px; color:#dff; }
+
+/* Neons for buttons */
+.neon-btn { border-radius: 14px; padding: 10px 18px; border: 1px solid rgba(0,255,255,0.25); box-shadow: 0 6px 18px rgba(0,0,0,0.6); background: linear-gradient(90deg, rgba(0,10,20,0.6), rgba(10,0,20,0.6)); color:var(--neon-cyan); }
+.neon-btn:hover{ transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0,245,255,0.12); color:black; background: linear-gradient(90deg,var(--neon-cyan),var(--neon-pink)); }
+
+#connectedPanel{ margin-top:10px; color:#9ff; }
+#chatPanel{ margin-top:16px; color:#9ff; max-width:420px; margin-left:auto; margin-right:auto; }
+/* chat styling */
+#chatBox{ background: linear-gradient(180deg, rgba(0,0,0,0.22), rgba(0,0,0,0.14)); border-radius:8px; padding:6px; min-height:80px; }
+.chat-me{ color:#dff; background: linear-gradient(90deg, rgba(0,245,255,0.06), rgba(122,46,255,0.04)); margin:6px; padding:6px 8px; border-radius:8px; }
+.chat-other{ color:#ffe; background: linear-gradient(90deg, rgba(255,59,212,0.03), rgba(122,46,255,0.03)); margin:6px; padding:6px 8px; border-radius:8px; text-align:left; }
+
+/* mobile tweaks */
+@media (max-width: 480px) {
+  #board { grid-template-columns: repeat(3, 84px); gap: 8px; }
+  .cell { width: 84px; height: 84px; font-size: 34px; border-radius: 12px; }
+  .think-bar{ width:80px }
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 18px;
+  margin: 15px;
+  border-radius: 12px;
+  border: 2px solid #00ffff;
+  cursor: pointer;
+  background: transparent;
+  color: #00ffff;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #00ffff;
+  color: black;
+  box-shadow: 0 0 20px #00ffff;
+}
+
+#particles-js {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  top: 0;
+  left: 0;
+}
+
+/* Futuristic theme additions */
+body {
+  background: radial-gradient(circle at 20% 10%, #071025 0%, #000009 40%, #000 100%);
+}
+
+h1 {
+  font-family: 'Orbitron', sans-serif;
+  color: #00ffff;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  margin-bottom: 6px;
+}
+
+#message {
+  font-size: 18px;
+  color: #aaffff;
+  text-shadow: 0 0 12px rgba(0,255,255,0.12);
+  margin-top: 6px;
+  transition: transform 0.25s ease, text-shadow 0.25s ease;
+}
+
+.neon-btn {
+  border-radius: 14px;
+  padding: 10px 18px;
+  border: 1px solid rgba(0,255,255,0.25);
+  box-shadow: 0 0 14px rgba(0,255,255,0.06);
+}
+
+/* cell effects */
+.cell {
+  backdrop-filter: blur(4px);
+}
+.cell.pop-effect {
+  animation: pop 0.18s ease;
+}
+
+/* message pulse on change */
+.message-pulse {
+  transform: scale(1.03);
+  text-shadow: 0 0 20px rgba(0,255,255,0.25);
+}
+
+/* win screen flash */
+.win-flash {
+  animation: winFlash 0.8s ease-in-out both;
+}
+@keyframes winFlash {
+  0% { box-shadow: 0 0 0 rgba(0,255,255,0); }
+  50% { box-shadow: 0 0 40px rgba(0,255,255,0.12); }
+  100% { box-shadow: 0 0 0 rgba(0,255,255,0); }
+}
+
+/* subtle hover for cells when active */
+.cell:hover { transform: scale(1.06); }
+
+/* responsive tweaks */
+@media (max-width: 480px) {
+  #board { grid-template-columns: repeat(3, 90px); gap: 10px; }
+  .cell { width: 90px; height: 90px; font-size: 36px; }
+}

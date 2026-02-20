@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Morpion Online</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div id="particles-js"></div>
+
+<h1>Morpion Online</h1>
+
+<!-- Pseudo et bouton multijoueur -->
+<div id="login">
+  <input type="text" id="pseudo" placeholder="Entre ton pseudo">
+  <select id="avatar" title="Choisis un avatar">
+    <option value="🛰️">🛰️</option>
+    <option value="🤖">🤖</option>
+    <option value="👾">👾</option>
+    <option value="🚀">🚀</option>
+    <option value="🛸">🛸</option>
+  </select>
+  <button onclick="joinGame()">Jouer en ligne</button>
+</div>
+
+<h2 id="playerInfo"></h2>
+
+<div id="hud">
+  <h2 id="message"></h2>
+  <div id="turnIndicator" class="turn-indicator">À attendre...</div>
+  <div id="botThinking" class="bot-thinking" style="display:none">
+    <div class="think-bar"><div class="think-fill" id="thinkFill"></div></div>
+    <div class="think-text">Le bot réfléchit...</div>
+  </div>
+  <div class="controls">
+    <button class="neon-btn" onclick="startBotMode()">Mode Bot</button>
+    <button class="neon-btn" onclick="replay()">Rejouer</button>
+    <button id="soundToggle" class="neon-btn" onclick="toggleSound()">Son: On</button>
+  </div>
+</div>
+
+<div id="scorePanel">
+  <div id="localScore">Bot — Vic: 0 | Def: 0 | Nuls: 0</div>
+  <div id="onlineScore">En ligne — Vic: 0 | Def: 0 | Nuls: 0</div>
+</div>
+
+<div id="connectedPanel">
+  <h4>Connectés</h4>
+  <ul id="connectedList"></ul>
+</div>
+
+<div id="historyPanel">
+  <h3>Dernières parties</h3>
+  <ul id="historyList"></ul>
+</div>
+
+<label for="botDifficulty">Difficulté bot:</label>
+<select id="botDifficulty">
+  <option value="easy">Facile</option>
+  <option value="medium" selected>Moyen</option>
+  <option value="hard">Difficile</option>
+</select>
+
+<div id="board"></div>
+
+<!-- chat placeholder -->
+<div id="chatPanel">
+  <h3>Chat (bientôt)</h3>
+  <div id="chatBox" style="height:120px; overflow:auto; background:rgba(0,0,0,0.25); padding:8px; border-radius:8px;"></div>
+  <div style="display:flex; gap:8px; justify-content:center; margin-top:8px;">
+    <input id="chatInput" placeholder="Écrire un message..." style="flex:1; padding:8px; border-radius:8px; background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.03); color:#bff;" />
+    <button id="chatSend" class="neon-btn">Envoyer</button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+<script src="/socket.io/socket.io.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
